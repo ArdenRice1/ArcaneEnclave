@@ -2,6 +2,21 @@
 #include <iostream>
 #include <string>
 
+std::string WorldNodeTypeToString(WorldNodeType type) {
+    switch (type) {
+        case WorldNodeType::ManaWell:
+            return "Mana Well";
+
+        case WorldNodeType::House:
+            return "House";
+
+        case WorldNodeType::Workshop:
+            return "Workshop";
+    }
+
+    return "Unknown";
+}
+
 bool Engine::Initialize() {
     // 1. App Metadata
     SDL_SetAppMetadata("The Arcane Enclave", "1.0", "com.aydenreese.arcaneenclave");
@@ -20,16 +35,18 @@ bool Engine::Initialize() {
     if (!renderer) return false;
 
 
-    spriteSheet = IMG_LoadTexture(renderer, "assets/spritesheet.png");
+    spriteSheet = IMG_LoadTexture(renderer, "assets/Characters.png");
     if (!spriteSheet) {
         std::cout << "Failed to load Image! Error: " << SDL_GetError() << std::endl;
         return false;
     }
 
-    playerPos = Vector2D(400.0f, 300.0f);
     cameraPos = Vector2D(0.0f, 0.0f);
+    world.InitializeTestWorld();
+    world.InitializeTestCharacters();
 
-    isDwarfSelected = false;
+    selectedCharacter = nullptr;
+    selectedNode = nullptr;
 
     isRunning = true;
     last_time = SDL_GetTicks();
@@ -42,25 +59,34 @@ void Engine::ProcessInput() {
         if (event.type == SDL_EVENT_QUIT) {
             isRunning = false;
         }
-        if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN) {
-        if (event.button.button == SDL_BUTTON_LEFT) {
-            Vector2D mouseScreen(event.button.x, event.button.y);
-            Vector2D mouseWorld = mouseScreen + cameraPos;
 
-            std::string debugTitle = "World X: " + std::to_string(mouseWorld.x) +
-                                    " | World Y: " + std::to_string(mouseWorld.y);
-            SDL_SetWindowTitle(window, debugTitle.c_str());
-            if (mouseWorld.x >= playerPos.x && mouseWorld.x <= (playerPos.x + 64.0f) &&
-                mouseWorld.y >= playerPos.y && mouseWorld.y <= (playerPos.y + 64.0f)) {
-                    isDwarfSelected = true;
+        if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN) {
+            if (event.button.button == SDL_BUTTON_LEFT) {
+                Vector2D mouseScreen(event.button.x, event.button.y);
+                Vector2D mouseWorld = mouseScreen + cameraPos;
+
+                std::string debugTitle = "World X: " + std::to_string(mouseWorld.x) +
+                                         " | World Y: " + std::to_string(mouseWorld.y);
+                SDL_SetWindowTitle(window, debugTitle.c_str());
+
+                const WorldNode* clickedNode = world.GetNodeAtPosition(mouseWorld);
+
+                if (clickedNode != nullptr) {
+                    std::string nodeName = WorldNodeTypeToString(clickedNode->type);
+                    selectedNode = clickedNode;
+                    SDL_SetWindowTitle(window, nodeName.c_str());
+                    
                 }
-            else {
-                isDwarfSelected = false;
+                else {
+                    selectedNode = nullptr;
+                } 
+                
+                const Character* clickedCharacter = world.GetCharacterAtPosition(mouseWorld);
+                selectedCharacter = clickedCharacter;
+
             }
         }
-        }
     }
-
 
     const bool* keys = SDL_GetKeyboardState(nullptr);
     
@@ -83,46 +109,69 @@ void Engine::Update() {
 }
 
 void Engine::Render() {
-    SDL_SetRenderDrawColor(renderer, 75, 0, 130, 255);
+    SDL_SetRenderDrawColor(renderer, 187, 215, 255, 255);
     SDL_RenderClear(renderer);
 
     SDL_SetRenderDrawColor(renderer, 0, 255, 0, 255);
+    for (const WorldNode& node : world.GetNodes()) {
+        RenderWorldNode(node);
+    }
+
+    for (const Character& character : world.GetCharacters()) {
+        RenderCharacter(character);
+    }
+
+    SDL_RenderPresent(renderer);
     
-    // Node 1: Located at World Coordinates (200, 200)
-    Vector2D node1Screen = Vector2D(200.0f, 200.0f) - cameraPos;
-    SDL_FRect node1 = { node1Screen.x, node1Screen.y, 40.0f, 40.0f };
-    SDL_RenderFillRect(renderer, &node1);
+}
 
-    // Node 2: Located at World Coordinates (700, 400)
-    Vector2D node2Screen = Vector2D(700.0f, 400.0f) - cameraPos;
-    SDL_FRect node2 = { node2Screen.x, node2Screen.y, 40.0f, 40.0f };
-    SDL_RenderFillRect(renderer, &node2);
+void Engine::RenderWorldNode(const WorldNode& node) {
+    switch (node.type) {
+        case WorldNodeType::ManaWell:
+            SDL_SetRenderDrawColor(renderer, 80, 100, 221, 255);
+            break;
 
-    // Node 3: Located at World Coordinates (350, 600)
-    Vector2D node3Screen = Vector2D(350.0f, 600.0f) - cameraPos;
-    SDL_FRect node3 = { node3Screen.x, node3Screen.y, 40.0f, 40.0f };
-    SDL_RenderFillRect(renderer, &node3);
+        case WorldNodeType::House:
+            SDL_SetRenderDrawColor(renderer, 125, 82, 66, 255);
+            break;
 
+        case WorldNodeType::Workshop:
+            SDL_SetRenderDrawColor(renderer, 53, 24, 32, 255);
+            break;
+    }
+
+    Vector2D nodeScreenPos = WorldToScreen(node.position);
+    SDL_FRect rect = { nodeScreenPos.x, nodeScreenPos.y, node.size.x, node.size.y };
+    SDL_RenderFillRect(renderer, &rect);
+    if (selectedNode == &node) {
+        SDL_SetRenderDrawColor(renderer, 0, 255, 0 , 255);
+        SDL_RenderRect(renderer, &rect);
+    }
+
+}
+
+void Engine::RenderCharacter(const Character& character) {
     SDL_FRect srcRect;
-    srcRect.x = 0.0f;
-    srcRect.y = 0.0f;
+    srcRect.x = character.spritePos.x;
+    srcRect.y = character.spritePos.y;
     srcRect.w = 32.0f;
     srcRect.h = 32.0f;
+    Vector2D screenPos = WorldToScreen(character.worldPos);
 
-    Vector2D screenPos = playerPos - cameraPos;
     SDL_FRect destRect;
     destRect.x = screenPos.x;
     destRect.y = screenPos.y;
-    destRect.w = 64.0f;
-    destRect.h = 64.0f;
-
-    if (isDwarfSelected) {
-        SDL_SetRenderDrawColor(renderer, 0, 255, 0 , 255);
+    destRect.w = character.size.x;
+    destRect.h = character.size.y;
+    SDL_RenderTexture(renderer, spriteSheet, &srcRect, &destRect);
+    if (selectedCharacter == &character) {
+        SDL_SetRenderDrawColor(renderer, 0, 255, 0, 255);
         SDL_RenderRect(renderer, &destRect);
     }
+}
 
-    SDL_RenderTexture(renderer, spriteSheet, &srcRect, &destRect);
-    SDL_RenderPresent(renderer);
+Vector2D Engine::WorldToScreen(const Vector2D& worldPosition) const {
+    return worldPosition - cameraPos;
 }
 
 void Engine::Run() {

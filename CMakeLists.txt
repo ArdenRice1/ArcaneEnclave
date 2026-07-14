@@ -32,7 +32,11 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(SDL3_image_bin)
 
 # --- BUILD EXECUTABLE ---
-add_executable(${PROJECT_NAME} src/main.cpp src/Engine.cpp)
+add_executable(${PROJECT_NAME}
+    src/main.cpp
+    src/Engine.cpp
+    src/World.cpp
+)
 
 # --- LINKER & INCLUDES ---
 # We explicitly point the compiler to the pre-compiled .lib and include folders

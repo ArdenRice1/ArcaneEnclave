@@ -2,6 +2,8 @@
 #include <SDL3/SDL.h>
 #include <SDL3_image/SDL_image.h>
 #include "Vector2D.h"
+#include "World.h"
+#include "Character.h"
 
 class Engine {
     public: 
@@ -13,20 +15,25 @@ class Engine {
     void ProcessInput();
     void Update();
     void Render();
+    void RenderWorldNode(const WorldNode& node);
+    void RenderCharacter(const Character& character);
+
+    Vector2D WorldToScreen(const Vector2D& worldPosition) const;
 
     SDL_Window* window;
     SDL_Renderer* renderer;
     SDL_Texture* spriteSheet;
 
-    Vector2D playerPos;
     Vector2D cameraPos;
     Vector2D cameraVelocity;
-    bool isDwarfSelected;
+
+    World world;
+
+    const Character* selectedCharacter;
+    const WorldNode* selectedNode;
+
     bool isRunning;
 
-    float square_x;
-    float square_y; 
-    float square_speed;
     Uint64 last_time;
     float delta_time;
 
