@@ -105,6 +105,20 @@ Activity
    What the character is doing at this moment.
    Possible examples: Idle, Moving, Working, Resting, Protesting.
 
+Names and Identity
+- A character receives a name once when created, and that name is stored as part
+  of the character's persistent identity.
+- Naming profiles belong to a species or culture, not to a character's current
+  faction. Changing faction, job, office, or magical path does not rename someone.
+- Human and Homunculus names use different sound profiles and combination rules so
+  their cultures are recognizable in ordinary play.
+- Phonetic compatibility rules may require a connecting sound when two fragments
+  would otherwise produce an unwanted combination.
+- World generation uses a seed so names and other generated results can be
+  reproduced while testing and, eventually, when loading a saved world.
+- Character creation is responsible for preventing duplicate living names when
+  uniqueness matters. The sound generator itself only proposes one name at a time.
+
 Character Values
    Character data is divided into several kinds of changing values rather than
    one large class or personality category.
@@ -702,20 +716,27 @@ DEVELOPMENT ORDER
 -----------------
 
 Current Foundation
-- Character selection and inspector panel.
-- Species and faction data.
+- Character selection and an inspector panel that displays persistent name, ID,
+  species, faction, magical path, job, and mana.
+- Separate Species, Faction, Magical Path, and Job classifications, including
+  non-magical and dark magical paths.
+- Five test characters with assigned species, factions, magical paths, and jobs.
+- Persistent culture-specific Human and Homunculus names generated once during
+  character creation.
+- Seeded name generation with optional sound patterns and basic phonetic
+  compatibility rules.
 - Mana need with bounded values.
 - Fixed simulation updates separated from rendering.
 
-Next
-1. Replace CharacterRole with MagicalPath.
-2. Add None and Dark Wizard magical paths.
-3. Create a separate Job enum.
-4. Display magical path and job in the inspector.
-5. Assign simple jobs to the five founders.
+Immediate Focus
+1. Add one persistent distinguishing trait to each founder and display it in the
+   inspector.
+2. Add character activity states and basic movement.
+3. Add a small surface area and underground area.
 
 Proof Prototype Build
-1. Give each founder a visible identity and one distinguishing trait.
+1. Complete founder identity: persistent visible names are implemented; one
+   distinguishing trait remains.
 2. Add character activity states and basic movement.
 3. Add a small surface area and underground area.
 4. Add workplaces for the three prototype jobs.
