@@ -102,9 +102,17 @@ void Engine::ProcessInput() {
 void Engine::Update() {
     // Timing
     Uint64 current_time = SDL_GetTicks();
-    delta_time = (current_time - last_time) / 1000.0f;
+    float deltaTime = (current_time - last_time) / 1000.0f;
     last_time = current_time;
-    cameraPos = cameraPos + (cameraVelocity * delta_time);
+    cameraPos = cameraPos + (cameraVelocity * deltaTime);
+    
+    simulationAccumulator += deltaTime;
+    const float fixedTimeStep = 0.1f;
+
+    while (simulationAccumulator >= fixedTimeStep) {
+        world.Update(fixedTimeStep);
+        simulationAccumulator -= fixedTimeStep;
+    }
     
 }
 
@@ -121,6 +129,7 @@ void Engine::Render() {
         RenderCharacter(character);
     }
 
+    RenderCharacterPanel();
     SDL_RenderPresent(renderer);
     
 }
@@ -169,6 +178,89 @@ void Engine::RenderCharacter(const Character& character) {
         SDL_RenderRect(renderer, &destRect);
     }
 }
+
+void Engine::RenderCharacterPanel() {
+    if (selectedCharacter == nullptr) {
+        return;
+    }
+    SDL_FRect panelRect = {
+        560.0f,
+        0.0f,
+        240.0f,
+        600.0f
+    };
+   
+    SDL_SetRenderDrawColor(renderer, 35, 38, 48, 255);
+    SDL_RenderFillRect(renderer, &panelRect);
+
+    SDL_SetRenderDrawColor(renderer, 235, 235, 240, 255);
+
+    SDL_RenderDebugTextFormat(
+        renderer,
+        580.0f,
+        24.0f,
+        "ID: %d",
+        selectedCharacter->id
+    );
+
+        SDL_RenderDebugTextFormat(
+        renderer,
+        580.0f,
+        44.0f,
+        "Name: %s",
+        selectedCharacter->name.c_str()
+
+    );
+
+    std::string selectedSpecies = SpeciesToString(selectedCharacter->species);
+    SDL_RenderDebugTextFormat(
+        renderer,
+        580.0f,
+        64.0f,
+        "Species: %s",
+        selectedSpecies.c_str()
+    );
+
+    std::string selectedFaction = FactionToString(selectedCharacter->faction);
+    SDL_RenderDebugTextFormat(
+        renderer,
+        580.0f,
+        84.0f,
+        "Faction: %s",
+        selectedFaction.c_str()
+    );
+
+    std::string selectedMagicalPath = MagicalPathToString(selectedCharacter->magicalPath);
+    SDL_RenderDebugTextFormat(
+        renderer,
+        580.0f,
+        104.0f,
+        "Magical Path: %s",
+        selectedMagicalPath.c_str()
+    );
+
+    std::string selectedJob = JobToString(selectedCharacter->job);
+    SDL_RenderDebugTextFormat(
+        renderer,
+        580.0f,
+        124.0f,
+        "Job: %s",
+        selectedJob.c_str()
+    );
+    
+    SDL_RenderDebugTextFormat(
+        renderer,
+        580.0f,
+        144.0f,
+        "Mana: %.0f / %.0f",
+        selectedCharacter->currentMana,
+        selectedCharacter->maximumMana
+    );
+
+
+}
+
+
 
 Vector2D Engine::WorldToScreen(const Vector2D& worldPosition) const {
     return worldPosition - cameraPos;

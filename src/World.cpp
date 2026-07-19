@@ -1,4 +1,6 @@
 #include "World.h"
+#include "NameGenerator.h"
+#include <algorithm>
 
 void World::InitializeTestWorld() {
     nodes = {
@@ -10,24 +12,63 @@ void World::InitializeTestWorld() {
 
 void World::InitializeTestCharacters() {
     
+    NameGenerator nameGenerator{1};
     characters = {
         {
             1,
+            nameGenerator.RandomHumanName(),
             Species::Human,
             Faction::ArcaneEnclave,
-            CharacterRole::Wizard,
+            MagicalPath::Wizard,
+            Job::Professor,
             Vector2D(0.0f, 0.0f),
-            Vector2D(400.0f, 300.0f),
-            Vector2D(32.0f, 32.0f)
+            Vector2D(400.0f, 300.0f)
+            
         },
         {
             2,
+            nameGenerator.RandomHumanName(),
             Species::Human,
             Faction::DarkCovenant,
-            CharacterRole::Wizard,
+            MagicalPath::Wizard,
+            Job::Storekeeper,
             Vector2D(32.0f, 0.0f),
             Vector2D(500.0f, 300.0f),
-            Vector2D(32.0f, 32.0f)
+
+        },
+        {
+            3,
+            nameGenerator.RandomHumanName(),
+            Species::Human,
+            Faction::Unaffiliated,
+            MagicalPath::Apprentice,
+            Job::Laborer,
+            Vector2D(64.0f, 0.0f),
+            Vector2D(200.0f, 300.0f),
+
+
+        },
+        {
+            4, 
+            nameGenerator.RandomHumanName(),
+            Species::Human,
+            Faction::DarkCovenant,
+            MagicalPath::Cultist,
+            Job::None,
+            Vector2D(96.0f, 0.0f),
+            Vector2D(100.0f, 400.0f),
+
+        },
+        {
+            5,
+            nameGenerator.RandomHomunculusName(),
+            Species::Homunculus,
+            Faction::Deepkin,
+            MagicalPath::None,
+            Job::Builder,
+            Vector2D(128.0f, 0.0f),
+            Vector2D(300.0f, 200.0f),
+
         }
     };
 }
@@ -72,4 +113,16 @@ const Character* World::GetCharacterAtPosition(const Vector2D& position) const {
 
     }
     return nullptr;
+}
+
+void World::Update(float deltaTime) {
+    const float manaDrainRate = 5.0f;
+
+    for (Character& character : characters) {
+        character.currentMana = std::clamp(
+            character.currentMana - (manaDrainRate * deltaTime),
+            0.0f,
+            character.maximumMana
+        );
+    }
 }

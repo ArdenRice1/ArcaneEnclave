@@ -17,6 +17,8 @@ class Engine {
     void Render();
     void RenderWorldNode(const WorldNode& node);
     void RenderCharacter(const Character& character);
+    void RenderCharacterPanel();
+    
 
     Vector2D WorldToScreen(const Vector2D& worldPosition) const;
 
@@ -32,9 +34,10 @@ class Engine {
     const Character* selectedCharacter;
     const WorldNode* selectedNode;
 
+    float simulationAccumulator {0.0f};
+    
     bool isRunning;
 
     Uint64 last_time;
-    float delta_time;
 
 };

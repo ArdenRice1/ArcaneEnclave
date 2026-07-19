@@ -20,6 +20,7 @@ class World {
     public:
     void InitializeTestWorld();
     void InitializeTestCharacters();
+    void Update(float deltaTime);
     const std::vector<WorldNode>& GetNodes() const;
     const WorldNode* GetNodeAtPosition(const Vector2D& position) const;
     const std::vector<Character>& GetCharacters() const;

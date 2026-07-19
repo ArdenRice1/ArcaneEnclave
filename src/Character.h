@@ -1,5 +1,6 @@
 #pragma once
 #include "Vector2D.h"
+#include <string>
 
 
 
@@ -12,23 +13,44 @@ enum class Species {
 enum class Faction {
     ArcaneEnclave,
     DarkCovenant,
-    Unaffiliated
+    Unaffiliated,
+    Deepkin
     
 };
 
-enum class CharacterRole {
+enum class MagicalPath {
     Wizard,
     Apprentice,
-    Cultist
+    Cultist,
+    DarkWizard,
+    None
     
 };
+
+enum class Job {
+    None,
+    Laborer,
+    Professor, 
+    ManaTender,
+    Builder,
+    Storekeeper
+};
+
+std::string SpeciesToString(Species species);
+std::string FactionToString(Faction faction);
+std::string MagicalPathToString(MagicalPath magicalPath);
+std::string JobToString(Job job);
 
 struct Character {
     int id; 
+    std::string name;
     Species species;
     Faction faction;
-    CharacterRole role;  
+    MagicalPath magicalPath;  
+    Job job;
     Vector2D spritePos;
     Vector2D worldPos;
-    Vector2D size;
+    Vector2D size = Vector2D(32.0f, 32.0f);
+    float currentMana {100.0f};
+    float maximumMana {100.0f};
 };

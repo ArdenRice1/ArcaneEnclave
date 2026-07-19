@@ -36,6 +36,8 @@ add_executable(${PROJECT_NAME}
     src/main.cpp
     src/Engine.cpp
     src/World.cpp
+    src/Character.cpp
+    src/NameGenerator.cpp
 )
 
 # --- LINKER & INCLUDES ---

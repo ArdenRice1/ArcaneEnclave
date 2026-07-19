@@ -1,0 +1,740 @@
+ARCANE ENCLAVE
+===============
+
+GAME CONCEPT
+------------
+
+Arcane Enclave is a fantasy city simulation about building a magical society from
+a small group of founders. Different species, magical traditions, factions, and
+social groups provide unique benefits, but their needs and values can bring them
+into conflict.
+
+The player manages the city mainly through institutions, policies, leaders, key
+characters, and broad priorities. Individual citizens usually choose work and
+respond to conditions automatically.
+
+
+WORKING TITLE
+-------------
+
+"Arcane Enclave" is a temporary development title. A final title will be chosen
+when it comes.
+
+The final title should be distinctive, searchable, easy to pronounce, and suitable
+for trademark clearance. It should suggest magical society, founders, politics, or
+mana-powered industry without sounding like a generic wizard-school game.
+
+
+DESIGN PILLARS
+--------------
+
+1. Characters Matter
+   Citizens can gain relationships, popularity, titles, offices, artifacts, and
+   political influence. Important characters should remain part of the city's
+   history instead of functioning as interchangeable workers.
+
+2. Groups Create Tradeoffs
+   Species, magical paths, and factions provide valuable abilities and access to
+   resources. Poor management can cause protests, refusals, violence, defections,
+   dangerous events, or rival settlements.
+
+3. Consequences Emerge From Conditions
+   Major outcomes should usually come from needs, relationships, ideology, and
+   current circumstances rather than unrelated random events.
+
+4. Broad Control, Selective Intervention
+   Most daily activity is automatic. The player guides the city through general
+   commands and progression choices, while directly intervening through leaders
+   and other key characters when necessary.
+
+
+STARTING SCENARIO
+-----------------
+
+- The game begins with five apprentices and an ancient magical building.
+- The apprentices initially work and live together.
+- The ancient building allows them to establish a school and develop into
+  different magical paths.
+- The school enables the education of future generations of apprentices.
+- Homunculi already inhabit the region, especially its caves and underground.
+- The opening period acts as a guided introduction to the core systems.
+- At the end of this period, the player chooses one founder to become the first
+  leader of the enclave.
+- The chosen founder influences the city's direction, laws, magical traditions,
+  and relationships with the other founders.
+- Founders who dislike the choice may remain, protest, withdraw from leadership,
+  or eventually establish rival settlements. Their response should depend on
+  loyalty, ideology, popularity, ambition, relationships, and available support.
+
+
+CHARACTER MODEL
+---------------
+
+Each character can have several independent classifications. These should not be
+combined into a single role or class.
+
+Species
+   What the character biologically is.
+   Examples: Human, Homunculus.
+
+Magical Path
+   The character's broad magical tradition.
+   Examples: None, Apprentice, Wizard, Dark Wizard, Cultist.
+
+Job
+   The work the character currently performs.
+   Examples: None, Laborer, Servant, Miner, Builder, Researcher.
+
+Discipline
+   A trained area that grants particular abilities.
+   Possible examples: Alchemy, Enchanting, Summoning, Combat Magic, Healing.
+
+Title
+   A distinction earned through achievement, reputation, or history.
+   Examples: Founder, The White, Cave-Friend.
+
+Office
+   A position of political or institutional authority that can change hands.
+   Examples: Leader, School Master, Treasurer.
+
+Faction
+   The character's current allegiance and political relationships.
+   Examples: Arcane Enclave, Dark Covenant, Deepkin, Unaffiliated.
+
+Activity
+   What the character is doing at this moment.
+   Possible examples: Idle, Moving, Working, Resting, Protesting.
+
+Character Values
+   Character data is divided into several kinds of changing values rather than
+   one large class or personality category.
+
+Attributes
+   Natural potential such as magical aptitude, physical strength, and mental
+   fortitude. Attributes may develop slowly but are not ordinary learned skills.
+
+Personality
+   Persistent tendencies such as ambition, boldness, patience, compassion, and
+   trustfulness. Events can change them gradually.
+   Trustfulness describes how readily a character trusts others. Trustworthiness
+   is a reputation produced by observed actions and relationships.
+
+Skills
+   Learned capabilities such as leadership, scholarship, farming, construction,
+   and particular forms of magic.
+
+Ideology
+   Beliefs such as tolerance, authoritarianism, faction sympathy, and acceptance
+   of particular magical traditions.
+
+Conditions
+   Temporary states such as fear, anger, exhaustion, illness, and injury.
+
+Social Values
+   Popularity, loyalty, relationships, instability, and current needs help
+   determine behavior and political outcomes.
+
+
+SPECIES
+-------
+
+Human
+
+- Humans can follow different magical paths and perform different jobs.
+- Non-magical humans can be born, so not every human has a magical path.
+- Exact human needs are still to be decided.
+
+Homunculus
+
+- Homunculi naturally inhabit underground and cave settlements.
+- Overworld homunculi commonly work as servants or laborers.
+- They can hold ordinary jobs but will not fight for an employer or master.
+- They do not need food or water.
+- They depend on underground mana pools for life essence.
+- Good relations allow safer access to caves, mana pools, and underground
+  resources.
+- Poor relations can make underground travel and resource extraction dangerous.
+- Severe mistreatment or hostility can lead to violence.
+- Species does not determine faction. A homunculus may belong to the Deepkin,
+  Arcane Enclave, another faction, or remain unaffiliated.
+
+
+MAGICAL PATHS
+-------------
+
+None
+
+- The character has no magical training.
+- Non-magical characters can still perform jobs, gain skills, hold offices, and
+  influence the city.
+
+Apprentice
+
+- The starting magical path for the five founders.
+- Apprentices can perform many tasks at a basic level.
+- They can develop into wizards, dark wizards, or cultists.
+- Their education helps determine the city's early direction.
+
+Wizard
+
+- Wizards use practical and socially accepted magic.
+- They progress more slowly than dark wizards but provide reliable long-term
+  development and become powerful later.
+- "The White" is the highest known wizard title.
+
+Dark Wizard
+
+- Dark wizards use the dark arts but are not automatically evil.
+- They progress faster and lose mana more slowly than ordinary wizards.
+- Deeper dark-arts progression increases instability and ambition.
+- Severe instability can cause dangerous behavior, political conflict, rogue
+  actions, or attempts to establish a rival city.
+
+Cultist
+
+- Cultists are typically evil in nature, but their forbidden abilities can still
+  provide useful services or knowledge to the city.
+- They can trade rare artifacts, unknown spells, scrolls, and knowledge from
+  unusual or forbidden sources.
+- Cultists who have good relations with the enclave may assist with military,
+  magical, or kingdom-level efforts when asked.
+- They usually remain socially isolated even when they live within the kingdom.
+- Their practices can create dangerous events and faction conflict.
+- Their exact needs and failure behaviors remain to be designed.
+
+
+JOBS AND DAILY ACTIVITY
+-----------------------
+
+- A job describes a character's work, not species or magical path.
+- A cultist can be a miner, a wizard can be a researcher, and a non-magical human
+  can be a builder.
+- Initial jobs may include none, laborer, servant, miner, builder, and researcher.
+- Jobs should eventually produce resources or services and interact with needs,
+  skills, workplaces, and current activity.
+- Job selection should usually happen automatically according to city priorities,
+  character capability, available workplaces, and player policy.
+
+Initial Job Outputs
+- Farmer produces food.
+- Professor increases education quality and student throughput.
+- Janitor improves hygiene and building maintenance.
+- Storekeeper improves warehouse organization and item throughput.
+- Scribe produces records, knowledge, and scrolls.
+- Alchemist produces potions and processes magical ingredients.
+- Early prototypes should implement only a few jobs before expanding this list.
+
+
+MAGICAL INDUSTRY AND MACHINES
+-----------------------------
+
+- Machines automate or amplify processes that citizens initially perform by hand.
+- Machines should require some combination of mana, operators, maintenance,
+  replacement parts, space, and infrastructure.
+- Automation should change the work citizens perform rather than removing every
+  citizen from the economy.
+
+Mana Infrastructure
+- The first major industrial chain should collect mana from a source, store it,
+  distribute it through a network, and deliver it to citizens, buildings, and
+  machines.
+
+Possible Machines
+- Mana collection, storage, and distribution equipment.
+- Farming and food-processing machines.
+- Equipment for mass-producing common artifacts, spell items, and scrolls.
+- Aura or mana concentrators that accelerate magical development at a cost or
+  risk.
+- Defensive machines used against monsters, disasters, and major hostile events.
+- Mining and construction machines that improve heavy labor.
+
+Magical Traditions
+- Wizards favor reliable, regulated, and maintainable machines.
+- Dark wizards may build faster or stronger machines with instability risks.
+- Cultists and outside factions may provide unusual machines with unique inputs,
+  effects, or consequences.
+- Advanced production can contain controlled variation, but upgrades and skilled
+  operators should reduce unwanted randomness.
+
+
+FACTIONS
+--------
+
+Arcane Enclave
+   The player's developing society.
+
+Dark Covenant
+   A faction associated with dark magic. Exact culture and goals are undecided.
+
+Deepkin
+   An underground faction closely associated with homunculus communities.
+
+Unaffiliated
+   Characters without a current faction allegiance.
+
+Faction is separate from species, magical path, and job. Factions should have
+relationships with one another, and individual characters may disagree with
+their faction or change allegiance under serious pressure.
+
+Diplomatic Values
+- Trust measures whether a faction expects promises and agreements to be kept.
+- Respect measures how seriously a faction views another faction's achievements,
+  authority, and strength.
+- Fear measures perceived danger without necessarily implying respect or trust.
+- Hostility measures active opposition and willingness to cause harm.
+- Obligation records favors, debts, and expected repayment.
+
+Diplomatic Arrangements
+- Peace, alliances, sanctions, trade agreements, access rights, and other treaties
+  are explicit arrangements rather than numerical relationship values.
+- Gifts, fulfilled requests, broken agreements, political decisions, and shared
+  enemies change diplomatic values.
+- A faction menu should show all known factions, their diplomatic values, active
+  arrangements, major grievances, and available requests.
+
+
+FACTION RELATIONS AND HOMUNCULUS CONFLICT
+-----------------------------------------
+
+- Humans may develop prejudice or disrespect toward homunculi because of their
+  differences.
+- The player can promote cooperation, legal protection, fair treatment, and
+  peaceful access to underground territory.
+- Unresolved prejudice can cause protests, workplace conflict, restricted access,
+  retaliation, and worsening faction relations.
+- The player may instead support conquest, forced labor, or enslavement. This is
+  an oppressive path with material benefits and severe political consequences.
+- Oppression creates long-lasting distrust, hatred, resistance, and reputational
+  damage among homunculi and groups that sympathize with them.
+- Factions should remember major historical actions over long periods. Reversing
+  policy should not instantly erase the consequences of earlier treatment.
+- Important faction memories should record the event, affected factions, severity,
+  age, and current impact.
+- Minor disputes can decay naturally. Enslavement, extermination, liberation, or
+  victory against a shared enemy can become generational history.
+- New leadership, reparations, gifts, political reform, and cooperation can change
+  a memory's impact without deleting the event itself.
+- Later generations inherit faction-level memory through culture and institutions,
+  while individual characters retain their own lived experiences.
+
+
+NEEDS
+-----
+
+- Mana is the first implemented changing need.
+- Different species and magical paths can have different needs and drain rates.
+- Homunculi use mana essence instead of food and water.
+
+Physical Needs
+- Humans need food, water, rest, hygiene, and suitable housing.
+- Unmet physical needs should affect behavior gradually before causing severe
+  health or social outcomes.
+
+Health Conditions
+- Physical health includes damage, wounds, illness, and recovery.
+- Health conditions are not ordinary needs, even though unmet needs can cause or
+  worsen them.
+
+Sentiment
+- Sentiment includes general happiness, political approval, safety, status,
+  belonging, ideological acceptance, and satisfaction with working conditions.
+- A character can be physically healthy while politically angry or socially
+  miserable.
+
+
+SOCIAL DYNAMICS
+---------------
+
+Relationships
+- A relationship represents one character's opinion of another character.
+- Relationships change through time together, gifts, merits, conflicts, promises,
+  and political decisions that help or harm someone.
+
+Loyalty
+- Loyalty represents commitment to a leader, institution, faction, or state.
+- It changes when powerful characters make decisions that supporters approve or
+  oppose, and when consequences remain consistent over time.
+- Personal popularity can influence loyalty, but it should not determine it by
+  itself.
+
+Popularity
+- Popularity is the aggregate result of many characters' opinions, not a separate
+  social class.
+- Merits, titles, status, public actions, and political outcomes can change it.
+- Influential characters cause larger public reactions, whether positive or
+  negative.
+
+Ambition
+- Each character receives a persistent base ambition when created.
+- Ambition can change through titles, power, opportunity, humiliation, declining
+  conditions, exclusion from important choices, or being personally affected by
+  someone else's major decision.
+- Randomness can influence base personality or event reactions, but ambition
+  should not be randomly rerolled every simulation update.
+
+Ethical And Political Judgment
+- Most actions are not universally good or bad. Characters and factions judge an
+  action according to their values, interests, relationships, and ideology.
+- Extreme actions may still create broad moral or diplomatic consequences.
+- This allows the same policy to impress one group while angering another.
+
+
+EDUCATION AND THE FOUNDERS' SCHOOL
+----------------------------------
+
+- The first five apprentices can establish a school in the ancient building.
+- The school allows future citizens to become apprentices.
+- Curriculum influences the ratio of graduates who follow the Wizard, Dark
+  Wizard, and Cultist magical paths.
+- School politics can separately influence graduates' faction sympathies. Magical
+  path and faction allegiance must not be treated as the same result.
+- The player may permit, restrict, or forbid particular magical paths and can
+  emphasize specific disciplines such as alchemy, enchanting, or combat magic.
+- Better curriculum, professors, rooms, maintenance, and resources reduce
+  unwanted variation in graduation outcomes.
+- School quality, student aptitude, and professor skill influence whether a student
+  becomes exemplary.
+- Exemplary performance can create reputation, opportunities, titles, and
+  political influence. It does not automatically make a student ambitious.
+- The school unlocks disciplines, teaching methods, and research possibilities.
+  Individual characters still advance through their own study and experience.
+- The school is a large expandable building whose rooms are constructed by the
+  player.
+- Classrooms, libraries, laboratories, dormitories, and specialized rooms can
+  change capacity, curriculum, and educational quality.
+- The building requires maintenance, supplies, professors, janitors, scribes, and
+  other workers.
+- Founders can disagree over the school's direction.
+- A founder who leaves may eventually establish a competing school.
+
+
+LEADERSHIP AND SUCCESSION
+-------------------------
+
+- One of the five founders can become the enclave's first leader.
+- The leader's office is titled "Archmagister of the Enclave."
+- A leader's popularity affects whether difficult policies are accepted and which
+  characters will support important quests or political actions.
+- Characters age but can live for a long time.
+- Artifacts, titles, and offices can pass to an heir or be granted to another
+  candidate.
+- The city may use inheritance, election, appointment, or a mixed succession
+  system.
+- Choosing an elected or appointed successor over an expected heir can anger the
+  heir, relatives, allies, and supporting factions.
+
+
+QUESTS, ARTIFACTS, AND EXTERNAL EVENTS
+--------------------------------------
+
+- Citizens can submit quest requests through a dedicated institution.
+- The city can choose characters to undertake approved quests.
+- More dangerous quests can provide greater rewards.
+- Popularity, ability, title, and personal relationships can influence who is
+  willing or expected to participate.
+- Quest participants keep titles and personal artifacts they acquire.
+- The state can request or demand an artifact, but taking personal property may
+  damage loyalty, relationships, legitimacy, or public opinion.
+- Demanding an artifact can increase or decrease a character's ambition depending
+  on status, title, power, personality, and whether the demand is seen as fair.
+- The same demand can affect the loyalty and popularity of the quester's allies,
+  faction, and other observers in different ways.
+- Migrants from other lands can request permission to settle in the city.
+- Migrants may introduce new species, factions, skills, needs, or conflicts.
+- Foreign groups can request quests, political assistance, or support in wars.
+
+
+FAILURE BEHAVIORS
+-----------------
+
+- Well-managed groups provide unique labor, knowledge, magic, political support,
+  and access to resources.
+- Harmful decisions create grievances with a source, affected population,
+  severity, age, and level of support.
+- Grievances can progress through concern, protest, work refusal, and finally
+  violence, migration, or defection.
+- Severity, duration, population support, leadership, government response, and
+  material conditions determine whether a grievance grows or fades.
+- A protest can begin after news of a decision spreads, often on the following
+  day, but the delay should depend on communication and severity rather than being
+  a universal fixed rule.
+- Short disruptions such as moving a road or fence may create brief complaints.
+- Political harm, mistreatment, and destructive policy can cause sustained protest
+  and job disruption.
+- Enslavement, extermination, or other extreme attacks create immediate severe
+  resistance instead of beginning as ordinary dissatisfaction.
+- An unpopular leader can cause defection only when opponents also have enough
+  support, motivation, leadership, and resources to leave.
+- Homunculi may become violent or block safe underground access.
+- Dark wizards may become unstable, act independently, go rogue, or establish a
+  rival settlement.
+- Cultists may cause forbidden rituals, dangerous events, or organized conflict.
+- Severe reactions should be preceded by understandable warnings and worsening
+  conditions so the player can respond.
+
+
+PROVISIONAL PRODUCT DECISIONS
+-----------------------------
+
+These are recommended scope decisions for the first playable version. They can be
+reconsidered after playtesting, but implementation should follow them until there
+is evidence that a larger design is necessary.
+
+Target Population
+- The proof prototype contains five founders and a small homunculus community.
+- The first playable city should target roughly 20 to 50 visible citizens.
+- A later milestone can test 100 to 500 citizens before committing to populations
+  in the thousands.
+- Character detail may eventually use different simulation levels for key
+  characters and ordinary citizens, but every visible citizen should initially use
+  the same straightforward data model.
+
+Session Structure
+- Begin as a guided founder scenario and transition into an open-ended sandbox.
+- Optional objectives, political eras, and major threats can provide direction
+  without requiring one universal victory condition.
+- A standard playthrough should create a distinct history rather than follow one
+  fixed story.
+
+Failure And Recovery
+- Most failures should damage or transform the city rather than immediately end
+  the game.
+- Shortages, protests, defections, rival settlements, lost artifacts, and political
+  crises should create recovery stories.
+- Hard game-over conditions should be rare and clearly communicated. Possible
+  examples include the settlement's complete destruction or the loss of every
+  viable successor.
+
+Player Control
+- The player directly places buildings, rooms, roads, storage, and machines.
+- The player sets priorities, policies, access rules, curricula, diplomatic
+  requests, and production targets.
+- The player appoints offices and selects key characters for important work or
+  quests.
+- Ordinary citizens choose jobs and daily activities from available priorities and
+  rules rather than receiving constant direct orders.
+
+World Structure
+- Begin with one surface settlement and one underground layer.
+- The underground contains homunculus territory, mana sources, resources, and
+  hazards.
+- Add a strategic world map only after the settlement and underground layers are
+  enjoyable on their own.
+- Multiple player-controlled settlements are a later possibility, not an initial
+  requirement.
+
+Combat And Quests
+- The first quests use choices, preparation, selected participants, and simulated
+  outcomes instead of a separate tactical combat game.
+- Settlement defense can initially be resolved on the city map with simple combat
+  or defensive values.
+- A dedicated tactical mode should be considered only if the simpler version
+  proves unsatisfying.
+
+Economic Spine
+- The first magical chain is mana source to collection, storage, distribution, and
+  consumption.
+- The first ordinary chains should cover food and basic construction materials.
+- Every resource needs understandable sources, storage, consumers, shortages, and
+  consequences.
+- Production depth should come from interacting chains and tradeoffs rather than a
+  very large list of disconnected items.
+
+Information And Legibility
+- Character panels must explain needs, work, relationships, loyalty, grievances,
+  and recent causes of change.
+- Faction panels must show diplomatic values, agreements, memories, and active
+  conflicts.
+- Production views must show where resources come from, where they are going, and
+  why a process has stopped.
+- Important changes need an event log, warnings, and reason breakdowns so players
+  can understand consequences before responding.
+
+
+PROOF PROTOTYPE
+---------------
+
+Purpose
+- Prove that the core decisions are understandable and enjoyable before building
+  the complete simulation.
+- Target a 20-to-30-minute playable session.
+- Favor temporary art, debug text, and simple interfaces when they are sufficient
+  to test behavior.
+
+Required Content
+- Five apprentice founders with visible names or IDs and one distinguishing trait
+  each.
+- One small homunculus community or representative group.
+- One surface area and one small underground area.
+- One mana source, one storage point, and one distribution device.
+- One expandable school with a basic curriculum choice.
+- Two graduate paths: Wizard and Dark Wizard.
+- Three jobs: Professor, Mana Tender, and Builder or Storekeeper.
+- One manually operated resource process and one machine-assisted version.
+- One policy decision involving mana access, school curriculum, or treatment of
+  homunculi.
+- One grievance that can be inspected and that changes at least one character or
+  faction response.
+
+Prototype Loop
+1. Collect and store mana.
+2. Assign priorities and keep the school operating.
+3. Educate apprentices and influence their magical paths.
+4. Use jobs and a machine to improve resource throughput.
+5. Make a policy decision that benefits one goal or group at another's expense.
+6. Observe understandable personal, economic, and political consequences.
+7. Recover, compromise, or continue toward a different outcome.
+
+Explicitly Out Of Scope
+- Thousands of citizens.
+- A complete world map or multiple cities.
+- Full tactical combat.
+- Succession across multiple generations.
+- Complete diplomacy, quest, artifact, and migration systems.
+- Every planned species, magical discipline, job, machine, and need.
+
+Prototype Success Criteria
+- A new player can identify the current problem and at least two possible responses
+  without reading the source code or design document.
+- The prototype offers at least three decisions with meaningful tradeoffs.
+- Different decisions produce visibly different outcomes.
+- Players can explain why mana changed, why work stopped, or why someone became
+  dissatisfied.
+- At least one consequence makes players reconsider an earlier choice.
+- Testers express interest in replaying to try another curriculum, policy, or
+  relationship outcome.
+- The simulation remains stable for a complete session and can save and reload the
+  important state before the prototype is considered complete.
+
+
+FULL-GAME SUCCESS PRIORITIES
+----------------------------
+
+Protect The Core Promise
+- The founders, magical society, political consequences, and mana-powered economy
+  are the central identity.
+- New features should strengthen that identity instead of merely increasing the
+  amount of content.
+
+Finish A Small Game Before A Huge One
+- Build complete loops in narrow slices: resource, job, building, decision,
+  consequence, recovery.
+- Expand population, diplomacy, combat, and content only after the smaller loop is
+  playable and measured.
+- Avoid rebuilding the engine around imagined future performance problems.
+
+Make Cause And Effect Visible
+- Deep simulation is valuable only when players can understand enough of it to
+  make decisions.
+- Every important number should have a reason breakdown and recent history.
+- Warnings should arrive before catastrophic outcomes whenever the characters in
+  the world would reasonably recognize the danger.
+
+Create Depth Through Interaction
+- Prefer one mana system that affects education, machines, species needs, and
+  politics over four unrelated resource systems.
+- Prefer a small number of factions with strong values and relationships over many
+  factions distinguished only by bonuses.
+- Prefer characters whose existing traits create new stories over large amounts of
+  scripted event text.
+
+Respect The Player's Time
+- Provide useful defaults and automation for repeated work.
+- Let players intervene in key decisions without assigning every citizen by hand.
+- Keep interfaces readable and make common actions require few steps.
+- Include pause and multiple simulation speeds when the simulation becomes dense.
+
+Develop Technical Foundations Gradually
+- Add save and load early because long simulation games depend on persistent state.
+- Keep definitions for species, paths, jobs, needs, buildings, and machines
+  data-driven once repeated hardcoded content becomes difficult to maintain.
+- Measure update, rendering, selection, pathfinding, and save performance before
+  optimizing architecture.
+- Maintain automated tests for simulation rules that can silently break.
+
+Build A Distinct Presentation
+- Create an original visual identity rather than imitating another colony sim's
+  interface, terminology, map colors, or promotional composition.
+- Use magic as visible infrastructure: mana flow, school rooms, machines, and
+  faction architecture should be recognizable in screenshots.
+- The final name, key art, screenshots, and trailer should communicate a magical
+  city-state and political simulation rather than only a wizard school.
+
+Playtest And Validate Early
+- Test each complete loop with people who did not help design it.
+- Watch where players become confused before explaining anything.
+- Record whether they understand tradeoffs, notice consequences, and choose to
+  continue playing.
+- Treat repeated confusion or boredom as design evidence, not as player failure.
+- A polished public demo should prove the core loop before the full content plan is
+  promised.
+
+Define Success In Stages
+- Learning success: the project teaches C++, simulation architecture, debugging,
+  and game development through completed milestones.
+- Prototype success: unfamiliar players understand the loop and want another run.
+- Project success: a stable, polished demo communicates the game's identity.
+- Commercial success: the game attracts an audience before launch and releases in
+  a state that earns trust. Finishing the code alone does not guarantee this.
+
+
+OPEN DESIGN QUESTIONS
+---------------------
+
+- Which school rooms, disciplines, and curriculum controls belong in the first
+  playable school prototype?
+  
+- What formulas combine student aptitude, professor skill, school quality, and
+  curriculum into graduation outcomes?
+- Which two or three jobs and production chains should form the first playable
+  economy?
+- What ranges should trust, respect, fear, hostility, and obligation use?
+- Which diplomatic arrangements are available at the beginning of the game?
+- What resources, operators, and maintenance does the first mana-distribution
+  machine require?
+- How quickly should different grievances accumulate, spread, and decay?
+- Which attributes and personality traits are inherited, generated, trained, or
+  changed by major events?
+- How does faction culture pass historical memory to later generations?
+
+
+DEVELOPMENT ORDER
+-----------------
+
+Current Foundation
+- Character selection and inspector panel.
+- Species and faction data.
+- Mana need with bounded values.
+- Fixed simulation updates separated from rendering.
+
+Next
+1. Replace CharacterRole with MagicalPath.
+2. Add None and Dark Wizard magical paths.
+3. Create a separate Job enum.
+4. Display magical path and job in the inspector.
+5. Assign simple jobs to the five founders.
+
+Proof Prototype Build
+1. Give each founder a visible identity and one distinguishing trait.
+2. Add character activity states and basic movement.
+3. Add a small surface area and underground area.
+4. Add workplaces for the three prototype jobs.
+5. Build the manual mana collection, storage, and delivery loop.
+6. Add the first mana-distribution device.
+7. Add the expandable school and its two prototype magical paths.
+8. Add one policy decision and one inspectable grievance.
+9. Add save and load for the complete prototype state.
+
+Prototype Gate
+- Complete the Proof Prototype's required content and success criteria before
+  committing to the larger systems listed below.
+- Playtest the complete loop with someone who has not read this document.
+
+Later
+- Add species-specific needs, health conditions, sentiment, and mana access.
+- Add relationships, popularity, loyalty, ambition, and personality traits.
+- Add faction relationships and long-term historical memory.
+- Add the founders' school and magical progression.
+- Add leadership, succession, quests, artifacts, migration, and rival settlements.
+- Add farming, production, construction, and defensive machines after their manual
+  processes are playable and measurable.
